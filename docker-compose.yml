@@ -1,0 +1,23 @@
+version: '3.5'
+services:
+
+  db:
+    image: mysql:5.7
+    networks:
+      - back
+    environment:
+      - MYSQL_ROOT_PASSWORD=password
+
+  web:
+    image: tvelocity/etherpad-lite
+    networks:
+      - back
+    environment:
+      - ETHERPAD_DB_PASSWORD=password
+      - ETHERPAD_DB_HOST=db
+    ports:
+      - 9001:9001
+    depends_on:
+      - db
+networks:
+  back:
